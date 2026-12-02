@@ -8,18 +8,15 @@ import { generatePageMetadata } from "../lib/metadata";
 
 export const metadata = generatePageMetadata({
   title: "Websites That Turn Visitors Into Customers",
-  description: "Devloom builds fast, clear websites that help small businesses turn more visitors into customers, bookings, and sales.",
+  description: "Bizloom builds fast, clear websites that help small businesses turn more visitors into customers, bookings, and sales.",
 });
 
 export default function Home() {
   return (
-    <div className="bg-primary min-h-screen">
+    <div className="bg-background min-h-screen">
       <VisitTracker />
-      <a href="#contact" className="fixed bottom-4 right-4 z-40 hidden bg-secondary px-4 py-3 text-[10px] font-bold uppercase tracking-[0.12em] text-black shadow-lg transition-transform hover:-translate-y-1 sm:block">
-        Get a Free Website Audit
-      </a>
+      <Navbar />
       <main>
-        <Navbar />
         <section id="home"><Hero /></section>
         <TrustAndProblem />
         <Services />
@@ -28,8 +25,8 @@ export default function Home() {
         <ProofAndPricing />
         <FAQ />
         <section id="contact"><InitializeConnection /></section>
-        <section id="footer"><Footer /></section>
       </main>
+      <Footer />
     </div>
   );
 }

@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { MapPin } from 'lucide-react';
 
-const LordIcon = (props: any) => React.createElement('lord-icon', props);
+const LordIcon = (props: React.HTMLAttributes<HTMLElement> & Record<string, unknown>) =>
+    React.createElement('lord-icon', props);
 
 const LINES = [
-    { cmd: '$ whoarewe', out: '→ DevLoom' },
+    { cmd: '$ whoarewe', out: '→ Bizloom' },
     { cmd: '$ git log', out: '→ lets build what you think' },
     { cmd: '$ ping world', out: '→ Ready to collaborate' },
 ];
@@ -109,15 +109,15 @@ export default function LocationCard() {
     }, [rendered]);
 
     return (
-        <div className="bg-[#0a0a0a] border border-white/10 p-8 rounded-[4px] flex flex-col gap-5">
+        <div className="bg-[#0a0d14] border border-white/10 p-8 rounded-[4px] flex flex-col gap-5">
 
             {/* Header */}
             <div className="flex justify-between items-center gap-4">
                 <div className="flex flex-col gap-2">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-gray-600 font-semibold">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-semibold">
                         Base of Operations
                     </span>
-                    <p className="text-lg font-bold">Dhaka, Bangladesh</p>
+                    <p className="font-grotesk text-lg font-bold text-white">Worldwide</p>
                 </div>
                 <LordIcon
                     src="https://cdn.lordicon.com/onmwuuox.json"
@@ -221,7 +221,7 @@ export default function LocationCard() {
             </div>
 
             {/* Footer */}
-            <div className="flex justify-between items-center text-[10px] text-gray-500 mt-2">
+            <div className="flex justify-between items-center text-[10px] text-slate-400 mt-2">
                 <span>UTC +06:00</span>
                 <span className="font-medium text-white uppercase tracking-wider">
                     Available for remote

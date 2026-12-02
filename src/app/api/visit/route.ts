@@ -74,11 +74,11 @@ export async function POST(request: Request) {
 
   try {
     await transporter.sendMail({
-      from: `Portfolio Visitor Alert <${process.env.GMAIL_USER}>`,
+      from: `Bizloom Visitor Alert <${process.env.GMAIL_USER}>`,
       to: process.env.EMAIL_TO,
-      subject: `New visitor in Devloom website #${currentCount}`,
+      subject: `New visitor in Bizloom website #${currentCount}`,
       text: [
-        `A new visitor was recorded on the Devloom website.`,
+        `A new visitor was recorded on the Bizloom website.`,
         ``,
         `Visit count: ${currentCount}`,
         `Page: ${page}`,
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
       ].join("\n"),
       html: `
         <div style="font-family: Arial, sans-serif; color:#111; line-height:1.6;">
-          <h2>New visitor in Devloom website</h2>
+          <h2>New visitor in Bizloom website</h2>
           <p><strong>Visit count:</strong> ${currentCount}</p>
           <p><strong>Page:</strong> ${page}</p>
           <p><strong>IP:</strong> ${ip}</p>

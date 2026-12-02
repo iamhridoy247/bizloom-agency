@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { Inter, Poppins, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import SmoothScroll from '../components/SmoothScroll';
+import ServiceWorkerCleanup from '../components/ServiceWorkerCleanup';
 import { baseDescription, baseTitle, baseUrl, personJsonLd } from '../lib/metadata';
 
 
@@ -28,14 +29,11 @@ export const metadata: Metadata = {
   metadataBase: baseUrl,
   title: {
   default: baseTitle,
-  template: "%s | Devloom",
+  template: "%s | Bizloom",
   },
   description: baseDescription,
-  icons: {
-    icon: '/favicon.svg',
-  },
   keywords: [
-    'Devloom',
+    'Bizloom',
     'website design',
     'conversion-focused websites',
     'small business websites',
@@ -46,13 +44,13 @@ export const metadata: Metadata = {
     title: baseTitle,
     description: baseDescription,
     url: baseUrl.href,
-    siteName: 'Devloom',
+    siteName: 'Bizloom',
     images: [
       {
         url: `${baseUrl.href}og-image.png`,
         width: 1200,
         height: 530,
-        alt: 'Devloom — Websites That Turn Visitors Into Sales',
+        alt: 'Bizloom — Websites That Turn Visitors Into Sales',
       },
     ],
     locale: 'en_US',
@@ -92,14 +90,16 @@ export default function RootLayout({
       className={`${inter.variable} ${poppins.variable} ${spaceGrotesk.variable}`}
     >
       <body className="font-sans antialiased">
+        <ServiceWorkerCleanup />
+
         {/* Lordicon Script */}
-        <Script src="https://cdn.lordicon.com/lusqsztk.js" strategy="beforeInteractive" />
+        <Script src="https://cdn.lordicon.com/lusqsztk.js" strategy="afterInteractive" />
         
-        {/* JSON-LD Script - এখানে <script> এর বদলে <Script> ব্যবহার করা হয়েছে এবং id দেওয়া হয়েছে */}
-        <Script
-          id="json-ld-metadata"
+        <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
+          }}
         />
         
         <SmoothScroll>{children}</SmoothScroll>

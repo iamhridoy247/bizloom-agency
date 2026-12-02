@@ -42,11 +42,11 @@ export async function POST(request: Request) {
       from: `${name} <${process.env.GMAIL_USER}>`,
       to: process.env.EMAIL_TO,
       replyTo: email,
-      subject: subject || `New portfolio message from ${name}`,
+      subject: subject || `New Bizloom website message from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject || "No subject"}\n\n${message}`,
       html: `
         <div style="font-family: Arial, sans-serif; color: #111; line-height: 1.5;">
-          <h2>New message from ${name} from your portfolio</h2>
+          <h2>New message from ${name} on your Bizloom website</h2>
           <p><strong style="border: 1px solid #ccc; padding: 2px 4px;">${subject || "No subject"}</strong></p>
           <hr>
           <p>${message.replace(/\n/g, "<br />")}</p>

@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 
-const baseUrl = "https://aliimamhridoy.netlify.app";
+const baseUrl = "https://devloom.netlify.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
