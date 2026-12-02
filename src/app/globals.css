@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0d14;
+  --foreground: #f4f7fb;
+  --primary: #121824;
+  --secondary: #00f2fe;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+
+  /* from layout.tsx */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-poppins);
+  --font-grotesk: var(--font-space-grotesk);
+}
+
+html,
+body {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+[data-lenis-prevent] {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  content: '';
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+
+.hero-grid {
+  background: radial-gradient(circle at 75% 30%, rgba(0,242,254,.08), transparent 28%), #0a0d14;
+}
+
+.ambient-glow { position: absolute; border-radius: 999px; filter: blur(80px); opacity: .35; pointer-events: none; }
+.ambient-glow-cyan { width: 220px; height: 220px; top: 12%; right: 20%; background: #00f2fe; }
+.ambient-glow-purple { width: 180px; height: 180px; bottom: 0; left: 30%; background: #7f00ff; opacity: .18; }
+.gradient-text { background: linear-gradient(110deg, #00f2fe, #4facfe 55%, #c27bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gradient-button { background: linear-gradient(110deg, #00f2fe, #4facfe); box-shadow: 0 0 24px rgba(0,242,254,.2); }
+.audit-shell { transform: perspective(1200px) rotateY(-3deg); }
+.audit-card { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 80px rgba(0,0,0,.35); }
+
+.eyebrow {
+  color: var(--secondary);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  max-width: 720px;
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}

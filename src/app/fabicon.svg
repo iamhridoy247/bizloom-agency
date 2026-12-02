@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Dark background -->
+  <rect width="32" height="32" fill="#0a0a0a"/>
+
+  <!-- Cyan corner brackets -->
+  <!-- Top-left -->
+  <polyline points="3,9 3,3 9,3" stroke="#00E5FF" stroke-width="2" stroke-linecap="square" fill="none"/>
+  <!-- Top-right -->
+  <polyline points="23,3 29,3 29,9" stroke="#00E5FF" stroke-width="2" stroke-linecap="square" fill="none"/>
+  <!-- Bottom-left -->
+  <polyline points="3,23 3,29 9,29" stroke="#00E5FF" stroke-width="2" stroke-linecap="square" fill="none"/>
+  <!-- Bottom-right -->
+  <polyline points="29,23 29,29 23,29" stroke="#00E5FF" stroke-width="2" stroke-linecap="square" fill="none"/>
+
+  <!-- Initials "A" -->
+  <text
+    x="16"
+    y="22"
+    text-anchor="middle"
+    font-family="'Arial', sans-serif"
+    font-size="15"
+    font-weight="700"
+    letter-spacing="-1"
+    fill="#ffffff"
+  >AI</text>
+
+  <!-- Cyan underline accent -->
+  <line x1="10" y1="24.5" x2="22" y2="24.5" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="square"/>
+</svg>
