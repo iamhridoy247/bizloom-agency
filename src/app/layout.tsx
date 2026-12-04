@@ -4,7 +4,7 @@ import { Inter, Poppins, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import SmoothScroll from '../components/SmoothScroll';
 import ServiceWorkerCleanup from '../components/ServiceWorkerCleanup';
-import { baseDescription, baseTitle, baseUrl, personJsonLd } from '../lib/metadata';
+import { baseDescription, baseTitle, baseUrl, siteJsonLd } from '../lib/metadata';
 
 
 const inter = Inter({ 
@@ -27,32 +27,26 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: baseUrl,
-  title: {
-  default: baseTitle,
-  template: "%s | Bizloom",
-  },
+  title: baseTitle,
   description: baseDescription,
   keywords: [
     'Bizloom',
-    'website design',
-    'conversion-focused websites',
-    'small business websites',
-    'website audit',
     'web design agency',
+    'business website design',
+    'search engine optimization',
+    'generative engine optimization',
+    'AI search visibility',
+    'video SEO',
   ],
+  applicationName: 'Bizloom',
+  category: 'Web design and search visibility services',
+  creator: 'Bizloom',
+  publisher: 'Bizloom',
   openGraph: {
     title: baseTitle,
     description: baseDescription,
     url: baseUrl.href,
     siteName: 'Bizloom',
-    images: [
-      {
-        url: `${baseUrl.href}og-image.png`,
-        width: 1200,
-        height: 530,
-        alt: 'Bizloom — Websites That Turn Visitors Into Sales',
-      },
-    ],
     locale: 'en_US',
     type: 'website',
   },
@@ -61,7 +55,7 @@ export const metadata: Metadata = {
     title: baseTitle,
     description: baseDescription,
     creator: '@hridoy667',
-    images: [`${baseUrl.href}og-image.png`],
+    images: [new URL('/opengraph-image', baseUrl).href],
   },
   robots: {
     index: true,
@@ -98,7 +92,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
+            __html: JSON.stringify(siteJsonLd).replace(/</g, '\\u003c'),
           }}
         />
         

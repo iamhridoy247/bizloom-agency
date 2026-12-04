@@ -37,7 +37,7 @@ const InputField = ({ label, label2, ...props }: { label: string; label2?: strin
 type DoorType = "launch" | "grow";
 
 export default function InitializeConnection() {
-  const [activeTab, setActiveTab] = useState<"email" | "calendar">("calendar");
+  const [activeTab, setActiveTab] = useState<"email" | "calendar">("email");
   const [selectedDoor, setSelectedDoor] = useState<DoorType>("launch");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -351,7 +351,7 @@ export default function InitializeConnection() {
               <div className="flex flex-col gap-3">
                 {[
                   { name: 'Facebook', icon: <FacebookIcon />, href: 'https://www.facebook.com/profile.php?id=61597356051954' },
-                  { name: 'LinkedIn', icon: <LinkedinIcon />, href: 'https://www.linkedin.com/in/ali-imam-hridoy-544217271/' },
+                  { name: 'LinkedIn', icon: <LinkedinIcon />, href: 'https://www.linkedin.com/company/bizloom-solutions' },
                   { name: 'Twitter / X', icon: <TwitterIcon />, href: 'https://twitter.com/hridoy667' }
                 ].map((link) => (
                   <a

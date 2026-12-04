@@ -104,6 +104,7 @@ export async function POST(request: Request) {
       message: "Visit recorded and email sent.",
     });
   } catch (error) {
+    visitedTokens.delete(visitorToken);
     console.error("Visit email error:", error);
 
     return Response.json(

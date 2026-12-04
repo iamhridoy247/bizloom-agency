@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { faqItems } from '../../lib/faq';
 
 /* ------------------------------------------------------------------ */
 /* Content                                                             */
@@ -724,15 +725,6 @@ export function ProofAndPricing() {
 /* ------------------------------------------------------------------ */
 
 export function FAQ() {
-    const questions = [
-        ['How quickly can we launch—and is 7 days really enough?', 'A focused site goes live in 7 days, and larger multi-page or integration-heavy builds take 14 days. Because we lock scope upfront and follow a structured sprint, you get a complete, fast website without months of back-and-forth.'],
-        ['Do I own the website and code after launch?', 'Yes, 100%. Once launched, you own your domain, hosting, and source code outright—no proprietary platform lock-in or surprise maintenance fees.'],
-        ['What if I don’t have all my copy or visuals ready?', 'No problem. We help sharpen your offer, structure your messaging, and guide you on exactly what details we need during Days 1-2 so your project never stalls.'],
-        ['How do pricing and revisions work?', 'You get a clear, fixed quote before we start—never hourly billing surprises. Review checkpoints are built into the design and build milestones so everything is dialed in before launch.'],
-        ['Can I hire you for just SEO, GEO or video SEO?', 'Yes. If you already have a site, each growth service starts with an audit and prioritized roadmap so you only pay for work that moves visibility and leads.'],
-        ['Do you guarantee #1 rankings or AI citations?', 'No—and be wary of anyone who does. Nobody controls Google or AI model algorithms directly. We implement the technical foundation, content structure, and schema that maximize your visibility and track measurable progress.'],
-    ];
-
     return (
         <section id="faq" className="bg-[#0a0d14] px-4 py-28 md:px-8 lg:px-12">
             <div className="mx-auto max-w-3xl">
@@ -741,7 +733,7 @@ export function FAQ() {
                     <h2 className="section-title mt-4">No mystery. Just momentum.</h2>
                 </div>
                 <div className="divide-y divide-white/10 border-y border-white/10">
-                    {questions.map(([question, answer]) => (
+                    {faqItems.map(([question, answer]) => (
                         <details key={question} className="group py-6">
                             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-grotesk text-lg font-bold text-white [&::-webkit-details-marker]:hidden">
                                 <span>{question}</span>

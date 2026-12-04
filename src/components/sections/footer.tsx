@@ -73,7 +73,7 @@ export default function Footer() {
           {/* Social Icons */}
           <div className="flex items-center gap-6">
             <a href="https://www.facebook.com/profile.php?id=61597356051954" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FacebookIcon /></a>
-            <a href="https://www.linkedin.com/in/ali-imam-hridoy-544217271/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedinIcon /></a>
+            <a href="https://www.linkedin.com/company/bizloom-solutions" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedinIcon /></a>
             <div className="h-4 w-[1px] bg-white/10 hidden sm:block" />
             <a href="#contact" className="text-[10px] uppercase tracking-widest font-mono hover:text-[#00f2fe]">Book a Launch Call</a>
           </div>

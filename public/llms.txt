@@ -1,0 +1,21 @@
+# Bizloom
+
+> Bizloom builds fast, conversion-focused business websites and helps businesses improve visibility across Google Search, AI answers, and video search. Remote services are available worldwide.
+
+## Services
+
+- Website design and development: mobile-first business websites, lead capture, booking flows, and payments. Launch packages are scoped for 7 or 14 days.
+- Search engine optimization (SEO): technical and on-page audits, keyword and page planning, and prioritized improvements for Google visibility.
+- Generative engine optimization (GEO): AI visibility audits, structured data, and clear service content for AI answer engines.
+- Video SEO: video and channel audits, search-focused titles and chapters, transcripts, and video structured data.
+
+## Main page
+
+- [Bizloom website](https://devloom.netlify.app/)
+
+## Frequently asked questions
+
+- Focused website launches take 7 days; larger multi-page or integration-heavy builds take 14 days.
+- Clients own their domain, hosting, and source code after launch.
+- Standalone SEO, GEO, and video SEO services start with an audit and prioritized roadmap.
+- Bizloom does not guarantee search rankings or AI citations.

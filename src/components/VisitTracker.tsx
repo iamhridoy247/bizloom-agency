@@ -19,7 +19,7 @@ export default function VisitTracker() {
       }
 
       try {
-        await fetch("/api/visit", {
+        const response = await fetch("/api/visit", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -27,6 +27,13 @@ export default function VisitTracker() {
             "x-visit-token": visitToken,
           },
         });
+
+        if (!response.ok) {
+          const errorMessage = await response.text();
+          throw new Error(
+            `Visit tracking request failed (${response.status}): ${errorMessage}`,
+          );
+        }
       } catch (error) {
         console.error("Visit tracking failed:", error);
       }

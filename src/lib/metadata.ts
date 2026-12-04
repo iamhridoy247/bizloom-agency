@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { faqItems } from "./faq";
 
-export const baseUrl = new URL("https://devloom.netlify.app");
-export const baseTitle = "Bizloom | Websites That Turn Visitors Into Sales";
+export const baseUrl = new URL("https://devloom.netlify.app/");
+export const baseTitle = "Bizloom | Web Design, SEO & AI Search Optimization";
 export const baseDescription =
-  "Bizloom builds fast, clear websites that help small businesses turn more visitors into customers, bookings, and sales.";
+  "Bizloom builds fast, conversion-focused business websites with Google SEO, AI search optimization (GEO), and video SEO. Launch in 7 or 14 days, or get a standalone visibility audit.";
 
 export function generatePageMetadata(page: {
   title: string;
@@ -11,10 +12,7 @@ export function generatePageMetadata(page: {
 }): Metadata {
   return {
     metadataBase: baseUrl,
-    title: {
-      default: baseTitle,
-      template: "%s | Bizloom",
-    },
+    title: `${page.title} | Bizloom`,
     description: page.description,
     alternates: {
       canonical: baseUrl.href,
@@ -26,43 +24,108 @@ export function generatePageMetadata(page: {
       siteName: "Bizloom",
       type: "website",
       locale: "en_US",
-      images: [
-        {
-          url: `${baseUrl.href}og-image.png`,
-          width: 1200,
-          height: 630,
-          alt: `${page.title} | Bizloom`,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: `${page.title} | Bizloom`,
       description: page.description,
       creator: "@hridoy667",
-      images: [`${baseUrl.href}og-image.png`],
+      images: [new URL("/opengraph-image", baseUrl).href],
     },
     robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
   };
 }
 
-export const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Bizloom",
-  description: baseDescription,
-  url: baseUrl.href,
-  sameAs: [
-    "https://github.com/hridoy667",
-    "https://www.linkedin.com/in/ali-imam-hridoy-544217271/",
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Worldwide",
-    addressRegion: "",
-    addressCountry: "BD",
+const services = [
+  {
+    name: "Website design and development",
+    description:
+      "Fast, Responsive, mobile-first business websites designed to turn visitors into leads, bookings, and sales.Chatbots for lead capture, booking, and payments can be integrated into the website or a CRM.",
   },
+  {
+    name: "Search engine optimization",
+    description:
+      "Technical and on-page SEO audits, keyword and page planning, and prioritized improvements for Google search visibility.",
+  },
+  {
+    name: "Generative engine optimization",
+    description:
+      "AI search visibility audits, structured data, and clear service content that helps buyers understand a business.",
+  },
+  {
+    name: "Video SEO",
+    description:
+      "Video and channel audits, search-focused titles and chapters, transcripts, and video structured data.",
+  },
+];
+
+export const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${baseUrl.href}#organization`,
+      name: "Bizloom",
+      url: baseUrl.href,
+      description: baseDescription,
+      logo: {
+        "@type": "ImageObject",
+        url: new URL("/icon.png", baseUrl).href,
+      },
+      areaServed: {
+        "@type": "Place",
+        name: "Worldwide",
+      },
+      knowsAbout: [
+        "Website design and development",
+        "Search engine optimization",
+        "Generative engine optimization",
+        "Video SEO",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Website and search visibility services",
+        itemListElement: services.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            ...service,
+            provider: { "@id": `${baseUrl.href}#organization` },
+            areaServed: "Worldwide",
+          },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${baseUrl.href}#website`,
+      name: "Bizloom",
+      url: baseUrl.href,
+      description: baseDescription,
+      inLanguage: "en",
+      publisher: { "@id": `${baseUrl.href}#organization` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${baseUrl.href}#faq`,
+      mainEntity: faqItems.map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer,
+        },
+      })),
+    },
+  ],
 } as const;

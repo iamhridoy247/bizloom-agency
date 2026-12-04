@@ -4,11 +4,12 @@ import Footer from "../components/sections/footer";
 import Hero from "../components/sections/hero"; 
 import { FAQ, Process, ProofAndPricing, Services, TrustAndProblem, Work } from "../components/sections/AgencySections";
 import VisitTracker from "../components/VisitTracker";
+import BizloomChat from "../components/BizloomChat";
 import { generatePageMetadata } from "../lib/metadata";
 
 export const metadata = generatePageMetadata({
-  title: "Websites That Turn Visitors Into Customers",
-  description: "Bizloom builds fast, clear websites that help small businesses turn more visitors into customers, bookings, and sales.",
+  title: "Web Design, SEO & AI Search Optimization",
+  description: "Launch a fast, conversion-focused business website in 7 or 14 days with Google SEO, AI search optimization (GEO), and video SEO—or hire Bizloom for a standalone visibility audit.",
 });
 
 export default function Home() {
@@ -27,6 +28,7 @@ export default function Home() {
         <section id="contact"><InitializeConnection /></section>
       </main>
       <Footer />
+      <BizloomChat />
     </div>
   );
 }
